@@ -1,0 +1,297 @@
+:root {
+    --bg-color: #697d92;
+    --card-bg-color: #ffffff;
+    --primary-text-color: #212529;
+    --secondary-text-color: #212529;
+    --accent-color: #4a90e2; /* Um azul pastel elegante */
+    --accent-color-darker: #357ABD;
+    --border-color: #e9ecef;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+
+    --font-primary: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-color);
+    color: var(--primary-text-color);
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Hero Section --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    background: linear-gradient(-45deg, #adadad, #374656, #5e85ac, #274868);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 100;
+    font-family: Righteous;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 10px;
+    animation: alternate;
+    color: linear-gradient(-45deg, #212529, #2c3136, #374656, #adadad);
+    animation: gradienth1 15s ease infinite;
+
+}
+@keyframes gradienth1 {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero-content p {
+    margin-left: auto; margin-right: auto;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--secondary-text-color);
+    max-width: 600px;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.cta-button {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--accent-color-darker);
+    transform: translateY(-3px);
+}
+
+/* --- General Section Styling --- */
+section {
+    padding: 80px 0;
+}
+
+section h2 {
+    text-align: center;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+section h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* --- Service Grid --- */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px var(--shadow-color);
+    border-color: var(--accent-color);
+}
+
+.service-card .service-icon {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 0.95rem;
+    color: var(--secondary-text-color);
+}
+
+/* --- Accordion Section --- */
+.accordion {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.accordion-item {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    padding: 20px;
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    color: var(--primary-text-color);
+}
+
+.accordion-header i {
+    transition: transform 0.3s ease;
+    color: var(--secondary-text-color);
+}
+
+.accordion-header.active i {
+    transform: rotate(180deg);
+    color: var(--accent-color);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.accordion-content p {
+    margin-bottom: 15px;
+    padding: 0 20px;
+}
+
+.accordion-content ul {
+    list-style-type: none;
+    padding: 0 20px 20px;
+}
+
+.accordion-content ul li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 10px;
+    color: var(--secondary-text-color);
+}
+
+.accordion-content ul li::before {
+    content: '\f058'; /* Font Awesome check-circle */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 4px;
+    color: var(--accent-color);
+}
+
+/* --- Contact Section --- */
+.contact-section {
+    background-color: var(--card-bg-color);
+    text-align: center;
+}
+
+.contact-section p {
+    max-width: 500px;
+    margin: 0 auto 30px;
+    color: var(--secondary-text-color);
+}
+
+.contact-channels {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.contact-button {
+    background-color: transparent;
+    color: var(--accent-color);
+    padding: 12px 25px;
+    border: 2px solid var(--accent-color);
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.contact-button:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+/* --- Footer --- */
+.site-footer {
+    background-color:  #5f6871;
+    color: var(--bg-color);
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.site-footer p {
+    margin-bottom: 15px;
+    color: var(--secondary-text-color);
+}
+
+.social-links a {
+    color: var(--secondary-text-color);
+    font-size: 1.3rem;
+    margin: 0 12px;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--accent-color);
+}
